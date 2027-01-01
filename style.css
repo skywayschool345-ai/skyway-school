@@ -1,0 +1,468 @@
+/* ===== 3. Smooth Glow & Ripple Effect ===== */
+.btn,
+.signin-btn,
+.location-btn,
+.add-feedback-btn,
+.stars-banner-btn,
+.submit-lead-btn {
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.btn:hover,
+.signin-btn:hover,
+.location-btn:hover,
+.add-feedback-btn:hover,
+.stars-banner-btn:hover,
+.submit-lead-btn:hover {
+  box-shadow: 0 0 18px rgba(253, 216, 53, 0.55), 0 6px 18px rgba(0, 0, 0, 0.2);
+}
+
+.ripple-effect {
+  position: absolute;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.55);
+  transform: scale(0);
+  animation: rippleAnim 0.6s linear;
+  pointer-events: none;
+}
+
+@keyframes rippleAnim {
+  to {
+    transform: scale(4);
+    opacity: 0;
+  }
+}
+
+/* ===== 4. Live School Status Badge ===== */
+#schoolStatusBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: 1rem auto 0;
+  padding: 0.45rem 1.1rem;
+  border-radius: 30px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  background: rgba(255, 255, 255, 0.18);
+  color: #ffffff;
+  border: 1.5px solid rgba(255, 255, 255, 0.55);
+  backdrop-filter: blur(6px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+#schoolStatusBadge .status-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  display: inline-block;
+  animation: statusPulse 1.5s infinite ease-in-out;
+}
+
+#schoolStatusBadge.open .status-dot {
+  background: #00e676;
+  box-shadow: 0 0 8px #00e676;
+}
+
+#schoolStatusBadge.closed .status-dot {
+  background: #ff5252;
+  box-shadow: 0 0 8px #ff5252;
+}
+
+@keyframes statusPulse {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.25); opacity: 0.7; }
+}
+
+/* ===== 5. Skiey Full-Screen AI Interface ===== */
+#skieyLauncher {
+  position: fixed;
+  bottom: 85px;
+  left: 20px;
+  z-index: 1500;
+  width: 58px;
+  height: 58px;
+  padding: 0;
+  border-radius: 50%;
+  border: 2.5px solid #fdd835;
+  background: #0a0e27;
+  cursor: pointer;
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  box-shadow: 0 6px 22px rgba(13, 71, 161, 0.5), 0 0 14px rgba(253, 216, 53, 0.35);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+#skieyLauncher img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 50%;
+  display: block;
+}
+
+#skieyLauncher:hover {
+  transform: translateY(-3px) scale(1.08);
+  box-shadow: 0 8px 28px rgba(253, 216, 53, 0.6);
+}
+
+/* Full-screen overlay */
+#skieyFullScreen {
+  position: fixed;
+  inset: 0;
+  z-index: 5000;
+  background: radial-gradient(circle at top right, #1b2a6b 0%, #0b1026 50%, #050713 100%);
+  color: #f8f9ff;
+  display: none;
+  flex-direction: column;
+  font-family: 'Poppins', sans-serif;
+  animation: skieyFadeIn 0.28s ease;
+}
+
+#skieyFullScreen.open {
+  display: flex;
+}
+
+@keyframes skieyFadeIn {
+  from { opacity: 0; transform: scale(0.97); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+/* Top bar */
+.skiey-topbar {
+  padding: 12px 18px;
+  background: rgba(10, 14, 39, 0.78);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(253, 216, 53, 0.22);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.skiey-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.skiey-brand img {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid #fdd835;
+  box-shadow: 0 0 12px rgba(253, 216, 53, 0.4);
+}
+
+.skiey-brand h3 {
+  font-size: 1.08rem;
+  font-weight: 700;
+  color: #fff;
+  line-height: 1.1;
+}
+
+.skiey-brand span {
+  font-size: 0.72rem;
+  color: #00e676;
+  font-weight: 500;
+}
+
+.skiey-back-btn {
+  background: rgba(255, 255, 255, 0.1);
+  color: #fdd835;
+  border: 1.5px solid rgba(253, 216, 53, 0.5);
+  border-radius: 30px;
+  padding: 6px 14px;
+  font-family: inherit;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.skiey-back-btn:hover {
+  background: #fdd835;
+  color: #0a0e27;
+}
+
+/* Main chat area */
+.skiey-chat-area {
+  flex: 1;
+  overflow-y: auto;
+  padding: 18px 14px 24px;
+  max-width: 820px;
+  width: 100%;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+/* Welcome hero inside chat */
+.skiey-welcome {
+  text-align: center;
+  margin: auto 0;
+  padding: 1.5rem 0.5rem;
+}
+
+.skiey-welcome img {
+  width: 86px;
+  height: 86px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid #fdd835;
+  box-shadow: 0 0 30px rgba(253, 216, 53, 0.45);
+  margin-bottom: 1rem;
+}
+
+.skiey-welcome h2 {
+  font-size: 1.6rem;
+  font-weight: 700;
+  background: linear-gradient(90deg, #ffe57f, #fdd835, #64b5f6);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  margin-bottom: 0.4rem;
+}
+
+.skiey-welcome p {
+  font-size: 0.9rem;
+  color: #b9c4ef;
+  margin-bottom: 1.5rem;
+}
+
+.skiey-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+  gap: 10px;
+  max-width: 620px;
+  margin: 0 auto;
+}
+
+.skiey-card-btn {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 14px;
+  padding: 12px 10px;
+  color: #f8f9ff;
+  font-family: inherit;
+  font-size: 0.82rem;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+  transition: all 0.22s ease;
+}
+
+.skiey-card-btn small {
+  display: block;
+  font-weight: 400;
+  font-size: 0.72rem;
+  color: #a3b3e8;
+  margin-top: 3px;
+}
+
+.skiey-card-btn:hover {
+  background: rgba(253, 216, 53, 0.14);
+  border-color: #fdd835;
+  transform: translateY(-2px);
+}
+
+/* Message rows */
+.skiey-row {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  animation: msgSlide 0.22s ease;
+}
+
+@keyframes msgSlide {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.skiey-row.user {
+  justify-content: flex-end;
+}
+
+.skiey-row-avatar {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 1.5px solid #fdd835;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.skiey-bubble {
+  max-width: 82%;
+  padding: 11px 15px;
+  border-radius: 16px;
+  font-size: 0.9rem;
+  line-height: 1.5;
+  word-wrap: break-word;
+}
+
+.skiey-row.bot .skiey-bubble {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: #f4f6ff;
+  border-top-left-radius: 4px;
+}
+
+.skiey-row.user .skiey-bubble {
+  background: linear-gradient(135deg, #1e88e5, #1565c0);
+  color: #ffffff;
+  border-top-right-radius: 4px;
+  box-shadow: 0 4px 12px rgba(30, 136, 229, 0.35);
+}
+
+.skiey-bubble a {
+  color: #fdd835;
+  font-weight: 700;
+  text-decoration: underline;
+}
+
+/* Typing indicator */
+.typing-dots {
+  display: inline-flex;
+  gap: 4px;
+  padding: 4px 2px;
+}
+
+.typing-dots span {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #fdd835;
+  animation: bounceDot 1.2s infinite ease-in-out;
+}
+
+.typing-dots span:nth-child(2) { animation-delay: 0.2s; }
+.typing-dots span:nth-child(3) { animation-delay: 0.4s; }
+
+@keyframes bounceDot {
+  0%, 80%, 100% { transform: scale(0.6); opacity: 0.4; }
+  40% { transform: scale(1); opacity: 1; }
+}
+
+/* Bottom input bar */
+.skiey-input-wrap {
+  padding: 12px 14px 18px;
+  background: rgba(10, 14, 39, 0.88);
+  backdrop-filter: blur(12px);
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.skiey-input-box {
+  max-width: 820px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1.5px solid rgba(255, 255, 255, 0.2);
+  border-radius: 30px;
+  padding: 6px 8px 6px 16px;
+}
+
+.skiey-input-box:focus-within {
+  border-color: #fdd835;
+  box-shadow: 0 0 12px rgba(253, 216, 53, 0.25);
+}
+
+.skiey-input-box input {
+  flex: 1;
+  background: transparent;
+  border: none;
+  outline: none;
+  color: #fff;
+  font-family: inherit;
+  font-size: 0.94rem;
+}
+
+.skiey-input-box input::placeholder {
+  color: #9aa7d6;
+}
+
+.skiey-send-btn {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: none;
+  background: linear-gradient(135deg, #fdd835, #ffb300);
+  color: #0a0e27;
+  font-size: 1.05rem;
+  font-weight: 800;
+  cursor: pointer;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  transition: transform 0.2s;
+}
+
+.skiey-send-btn:hover {
+  transform: scale(1.08);
+}
+/* ===== 6. Auto Festival / Special Day Theme Switcher ===== */
+.festival-banner {
+  position: relative;
+  z-index: 999;
+  text-align: center;
+  padding: 0.55rem 1rem;
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: #fff;
+  letter-spacing: 0.3px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  animation: festSlideDown 0.45s ease;
+}
+
+@keyframes festSlideDown {
+  from { transform: translateY(-100%); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+.festival-close {
+  background: rgba(255, 255, 255, 0.22);
+  border: none;
+  color: #fff;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  font-size: 0.9rem;
+  cursor: pointer;
+  line-height: 1;
+  margin-left: 8px;
+}
+
+/* Republic Day & Independence Day */
+.fest-india {
+  background: linear-gradient(90deg, #ff9933 0%, #ffffff 50%, #138808 100%);
+  color: #0d47a1 !important;
+  border-bottom: 2px solid #0d47a1;
+}
+.fest-india .festival-close {
+  background: rgba(13, 71, 161, 0.15);
+  color: #0d47a1;
+}
+
+/* Diwali / Festive Glow */
+.fest-diwali {
+  background: linear-gradient(90deg, #b71c1c, #ff6f00, #ffd600, #ff6f00, #b71c1c);
+  color: #1a0d00 !important;
+  box-shadow: 0 4px 16px rgba(255, 111, 0, 0.5);
+}
+
+/* Teacher's Day / Children's Day / New Year */
+.fest-gold {
+  background: linear-gradient(90deg, #0d47a1, #1e88e5, #0d47a1);
+  border-bottom: 2px solid #fdd835;
+  color: #fdd835 !important;
+}

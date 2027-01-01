@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Our Stars | Sky Way Sec. School</title>
+  <link rel="icon" type="image/png" href="https://lh3.googleusercontent.com/d/1YQHO1TffVCAJyJZLRP5wjxcwm5a7wNhb">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      min-height: 100vh;
+      background: radial-gradient(circle at top, #1d245a 0%, #0a0e27 55%, #050714 100%);
+      color: #f8f9ff;
+      padding: 1.5rem 1.2rem 3rem;
+      overflow-x: hidden;
+    }
+
+    /* Confetti Canvas */
+    #confettiCanvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 9999;
+    }
+
+    .top-bar {
+      max-width: 1050px;
+      margin: 0 auto 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.8rem;
+    }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+    }
+
+    .back-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+      color: #ffd700;
+      border: 1.5px solid rgba(255, 215, 0, 0.6);
+      background: rgba(255, 215, 0, 0.08);
+      padding: 0.55rem 1.2rem;
+      border-radius: 30px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      transition: all 0.25s ease;
+    }
+
+    .back-btn:hover {
+      background: #ffd700;
+      color: #0a0e27;
+      transform: translateX(-3px);
+    }
+
+    .music-toggle {
+      background: rgba(255, 215, 0, 0.14);
+      color: #ffd700;
+      border: 1.5px solid rgba(255, 215, 0, 0.55);
+      border-radius: 50%;
+      width: 40px;
+      height: 40px;
+      font-size: 1.1rem;
+      cursor: pointer;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      transition: all 0.25s ease;
+    }
+
+    .music-toggle:hover {
+      background: #ffd700;
+      color: #0a0e27;
+    }
+
+    .school-badge {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: #cfd8ff;
+      letter-spacing: 0.4px;
+    }
+
+    /* Top Featured Banner Photo */
+    .top-banner-wrap {
+      max-width: 900px;
+      margin: 0 auto 2.2rem;
+      border-radius: 20px;
+      overflow: hidden;
+      border: 2.5px solid rgba(255, 215, 0, 0.75);
+      box-shadow: 0 15px 40px rgba(0, 0, 0, 0.55), 0 0 25px rgba(255, 215, 0, 0.2);
+      background: #0e1330;
+    }
+
+    .top-banner-wrap img {
+      width: 100%;
+      max-height: 440px;
+      object-fit: cover;
+      object-position: top;
+      display: block;
+    }
+
+    .hero {
+      text-align: center;
+      max-width: 720px;
+      margin: 0 auto 2.8rem;
+    }
+
+    .hero .tag {
+      display: inline-block;
+      padding: 0.35rem 1rem;
+      border-radius: 30px;
+      background: rgba(255, 215, 0, 0.14);
+      border: 1px solid rgba(255, 215, 0, 0.45);
+      color: #ffd700;
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      margin-bottom: 0.9rem;
+    }
+
+    .hero h1 {
+      font-size: 2.5rem;
+      font-weight: 800;
+      background: linear-gradient(90deg, #ffe57f, #ffd700, #ffb300);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 0.5rem;
+    }
+
+    .hero p {
+      color: #b9c4ef;
+      font-size: 1rem;
+    }
+
+    .stars-grid {
+      max-width: 1050px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.8rem;
+      align-items: center;
+    }
+
+    .star-card {
+      position: relative;
+      background: rgba(255, 255, 255, 0.05);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-radius: 20px;
+      padding: 2rem 1.4rem 1.6rem;
+      text-align: center;
+      border: 1.5px solid rgba(255, 255, 255, 0.12);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .star-card:hover {
+      transform: translateY(-8px);
+    }
+
+    /* 1st Rank Gold Highlight */
+    .star-card.rank-1 {
+      border: 2px solid #ffd700;
+      background: linear-gradient(160deg, rgba(255, 215, 0, 0.14), rgba(20, 26, 66, 0.85));
+      box-shadow: 0 15px 40px rgba(255, 215, 0, 0.25);
+      transform: scale(1.04);
+    }
+
+    .star-card.rank-1:hover {
+      transform: scale(1.06) translateY(-6px);
+    }
+
+    /* 2nd Rank Silver */
+    .star-card.rank-2 {
+      border-color: rgba(224, 224, 224, 0.65);
+    }
+
+    /* 3rd Rank Bronze */
+    .star-card.rank-3 {
+      border-color: rgba(205, 127, 50, 0.75);
+    }
+
+    .rank-badge {
+      position: absolute;
+      top: -15px;
+      left: 50%;
+      transform: translateX(-50%);
+      padding: 0.3rem 1.1rem;
+      border-radius: 25px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.4);
+    }
+
+    .rank-1 .rank-badge {
+      background: linear-gradient(90deg, #ffd700, #ffa000);
+      color: #0a0e27;
+    }
+
+    .rank-2 .rank-badge {
+      background: linear-gradient(90deg, #f5f5f5, #bdbdbd);
+      color: #111;
+    }
+
+    .rank-3 .rank-badge {
+      background: linear-gradient(90deg, #e09a56, #b86b24);
+      color: #fff;
+    }
+
+    .photo-wrap {
+      width: 148px;
+      height: 148px;
+      margin: 0.8rem auto 1.1rem;
+      border-radius: 50%;
+      padding: 4px;
+      background: linear-gradient(135deg, #ffd700, #ff8f00);
+      box-shadow: 0 0 22px rgba(255, 215, 0, 0.35);
+    }
+
+    .rank-2 .photo-wrap {
+      background: linear-gradient(135deg, #ffffff, #9e9e9e);
+      box-shadow: 0 0 18px rgba(224, 224, 224, 0.25);
+    }
+
+    .rank-3 .photo-wrap {
+      background: linear-gradient(135deg, #e09a56, #8d4910);
+      box-shadow: 0 0 18px rgba(205, 127, 50, 0.25);
+    }
+
+    .photo-wrap img {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      object-fit: cover;
+      object-position: top;
+      display: block;
+      background: #101538;
+    }
+
+    .star-name {
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: #ffffff;
+      margin-bottom: 0.2rem;
+    }
+
+    .father-name {
+      font-size: 0.82rem;
+      color: #b0bce8;
+      margin-bottom: 1rem;
+    }
+
+    .percentage-box {
+      display: inline-block;
+      padding: 0.45rem 1.3rem;
+      border-radius: 12px;
+      font-size: 1.45rem;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+    }
+
+    .rank-1 .percentage-box {
+      background: rgba(255, 215, 0, 0.16);
+      color: #ffd700;
+      border: 1px solid rgba(255, 215, 0, 0.5);
+    }
+
+    .rank-2 .percentage-box {
+      background: rgba(255, 255, 255, 0.1);
+      color: #e0e0e0;
+      border: 1px solid rgba(224, 224, 224, 0.4);
+    }
+
+    .rank-3 .percentage-box {
+      background: rgba(205, 127, 50, 0.16);
+      color: #f0b27a;
+      border: 1px solid rgba(205, 127, 50, 0.45);
+    }
+
+    .footer-note {
+      text-align: center;
+      margin-top: 3.2rem;
+      font-size: 0.85rem;
+      color: #8f9ed1;
+    }
+
+    @media (max-width: 768px) {
+      .hero h1 { font-size: 1.95rem; }
+      .star-card.rank-1 { transform: none; }
+      .star-card.rank-1:hover { transform: translateY(-6px); }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="confettiCanvas"></canvas>
+
+  <div class="top-bar">
+    <a href="index.html" class="back-btn">← Back to School</a>
+    <div class="top-actions">
+      <div class="school-badge">Sky Way Sec. School • Jodhpur</div>
+      <button id="musicBtn" class="music-toggle" onclick="toggleMusic()" title="Play/Mute Music">🎵</button>
+    </div>
+  </div>
+
+  <!-- Top Featured Photo -->
+  <div class="top-banner-wrap">
+    <img src="https://lh3.googleusercontent.com/d/1IcmtQSyLik9VRMGV5cRSFXBzJYR8DQrU" alt="Sky Way Shining Stars">
+  </div>
+
+  <div class="hero">
+    <div class="tag">🏆 Board Results 2026</div>
+    <h1>Our Shining Stars</h1>
+    <p>सफलता की ओर बढ़ते कदम — Proud of our brilliant achievers!</p>
+  </div>
+
+  <div class="stars-grid">
+    <!-- 1st Rank: Lakhan -->
+    <div class="star-card rank-1">
+      <div class="rank-badge">👑 1st Rank</div>
+      <div class="photo-wrap">
+        <img src="https://lh3.googleusercontent.com/d/1TVydyokumwOCK6mWZFGT83TYd9N4Af3u" alt="Lakhan">
+      </div>
+      <div class="star-name">Lakhan</div>
+      <div class="father-name">F. Name: Om Prakash Soni</div>
+      <div class="percentage-box">96.50%</div>
+    </div>
+
+    <!-- 2nd Rank: Bhawana -->
+    <div class="star-card rank-2">
+      <div class="rank-badge">🥈 2nd Rank</div>
+      <div class="photo-wrap">
+        <img src="https://lh3.googleusercontent.com/d/1OQL12F4ZR1LGeZScTtgm_CC7JUzikm2Y" alt="Bhawana">
+      </div>
+      <div class="star-name">Bhawana</div>
+      <div class="father-name">F. Name: Om Prakash Soni</div>
+      <div class="percentage-box">94.17%</div>
+    </div>
+
+    <!-- 3rd Rank: Bhagyashree -->
+    <div class="star-card rank-3">
+      <div class="rank-badge">🥉 3rd Rank</div>
+      <div class="photo-wrap">
+        <img src="https://lh3.googleusercontent.com/d/1tKKS25-B45CA3m7jZJvveSqSS8rP5hOX" alt="Bhagyashree">
+      </div>
+      <div class="star-name">Bhagyashree</div>
+      <div class="father-name">F. Name: Chhatrapal Singh Charan</div>
+      <div class="percentage-box">91.00%</div>
+    </div>
+  </div>
+
+  <div class="footer-note">
+    © 2026 Sky Way Sec. School, Jodhpur • Created by Krishna Upadhyay
+  </div>
+
+  <script>
+    // Subtle Golden Confetti Effect (~2.8 seconds)
+    (function launchGoldenConfetti() {
+      const canvas = document.getElementById('confettiCanvas');
+      const ctx = canvas.getContext('2d');
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+
+      const colors = ['#ffd700', '#ffea00', '#ffb300', '#fff3b0', '#e0e0e0'];
+      const pieces = [];
+      const count = 65;
+
+      for (let i = 0; i < count; i++) {
+        pieces.push({
+          x: Math.random() * canvas.width,
+          y: Math.random() * -canvas.height * 0.6,
+          w: Math.random() * 7 + 4,
+          h: Math.random() * 5 + 3,
+          color: colors[Math.floor(Math.random() * colors.length)],
+          speedY: Math.random() * 2.5 + 1.8,
+          speedX: (Math.random() - 0.5) * 1.6,
+          angle: Math.random() * 360,
+          spin: (Math.random() - 0.5) * 6,
+          opacity: 1
+        });
+      }
+
+      const startTime = Date.now();
+      const duration = 2800; // 2.8 seconds
+
+      function draw() {
+        const elapsed = Date.now() - startTime;
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+        const fade = elapsed > 1800 ? Math.max(0, 1 - (elapsed - 1800) / 1000) : 1;
+
+        pieces.forEach(p => {
+          p.y += p.speedY;
+          p.x += p.speedX;
+          p.angle += p.spin;
+          ctx.save();
+          ctx.globalAlpha = fade * p.opacity;
+          ctx.translate(p.x, p.y);
+          ctx.rotate((p.angle * Math.PI) / 180);
+          ctx.fillStyle = p.color;
+          ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+          ctx.restore();
+        });
+
+        if (elapsed < duration) {
+          requestAnimationFrame(draw);
+        } else {
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+          canvas.remove();
+        }
+      }
+
+      requestAnimationFrame(draw);
+    })();
+
+    // Warm & Inspiring Hall-of-Fame Piano/Pad Ambient Music (Web Audio API)
+    let audioCtx = null;
+    let masterGain = null;
+    let isPlaying = false;
+    let chordTimer = null;
+    let arpTimer = null;
+
+    // Uplifting chord progression: Cmaj -> Gmaj -> Amin -> Fmaj
+    const chords = [
+      { pad: [130.81, 196.00, 261.63, 329.63], arp: [523.25, 659.25, 783.99, 659.25] }, // C
+      { pad: [123.47, 196.00, 246.94, 293.66], arp: [493.88, 587.33, 783.99, 587.33] }, // G
+      { pad: [110.00, 164.81, 220.00, 261.63], arp: [440.00, 523.25, 659.25, 523.25] }, // Am
+      { pad: [174.61, 220.00, 261.63, 349.23], arp: [523.25, 698.46, 880.00, 698.46] }  // F
+    ];
+
+    let chordIndex = 0;
+    let arpIndex = 0;
+
+    function setupAudio() {
+      if (!audioCtx) {
+        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        masterGain = audioCtx.createGain();
+        masterGain.gain.value = 0.25;
+        masterGain.connect(audioCtx.destination);
+      }
+      if (audioCtx.state === 'suspended') {
+        audioCtx.resume();
+      }
+    }
+
+    function playWarmPad(freqs) {
+      if (!audioCtx || !isPlaying) return;
+      const now = audioCtx.currentTime;
+
+      const filter = audioCtx.createBiquadFilter();
+      filter.type = 'lowpass';
+      filter.frequency.setValueAtTime(750, now);
+      filter.connect(masterGain);
+
+      freqs.forEach(freq => {
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(freq, now);
+
+        gain.gain.setValueAtTime(0.001, now);
+        gain.gain.exponentialRampToValueAtTime(0.09, now + 0.9);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 3.8);
+
+        osc.connect(gain);
+        gain.connect(filter);
+        osc.start(now);
+        osc.stop(now + 4.0);
+      });
+    }
+
+    function playSparkleNote(freq) {
+      if (!audioCtx || !isPlaying) return;
+      const now = audioCtx.currentTime;
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(freq, now);
+
+      gain.gain.setValueAtTime(0.001, now);
+      gain.gain.exponentialRampToValueAtTime(0.11, now + 0.08);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 1.2);
+
+      osc.connect(gain);
+      gain.connect(masterGain);
+      osc.start(now);
+      osc.stop(now + 1.3);
+    }
+
+    function startMusic() {
+      const btn = document.getElementById('musicBtn');
+      setupAudio();
+      if (isPlaying) return;
+      isPlaying = true;
+      btn.innerText = '🎵';
+
+      // Play first chord immediately
+      playWarmPad(chords[chordIndex].pad);
+      playSparkleNote(chords[chordIndex].arp[arpIndex]);
+      arpIndex = (arpIndex + 1) % 4;
+
+      // Arpeggio melody every 0.8s
+      arpTimer = setInterval(() => {
+        if (!isPlaying) return;
+        playSparkleNote(chords[chordIndex].arp[arpIndex]);
+        arpIndex = (arpIndex + 1) % 4;
+      }, 800);
+
+      // Next chord every 3.2s
+      chordTimer = setInterval(() => {
+        if (!isPlaying) return;
+        chordIndex = (chordIndex + 1) % chords.length;
+        arpIndex = 0;
+        playWarmPad(chords[chordIndex].pad);
+      }, 3200);
+    }
+
+    function stopMusic() {
+      const btn = document.getElementById('musicBtn');
+      isPlaying = false;
+      clearInterval(chordTimer);
+      clearInterval(arpTimer);
+      btn.innerText = '🔇';
+    }
+
+    function toggleMusic() {
+      if (isPlaying) {
+        stopMusic();
+      } else {
+        startMusic();
+      }
+    }
+
+    // Try starting on load
+    window.addEventListener('load', () => {
+      startMusic();
+    });
+
+    // Fallback unlock on first touch/click (for mobile browsers)
+    document.addEventListener('click', function unlockAudio() {
+      if (!isPlaying) startMusic();
+      document.removeEventListener('click', unlockAudio);
+    }, { once: true });
+  </script>
+</body>
+</html>

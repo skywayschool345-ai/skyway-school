@@ -1,0 +1,1265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Sky Way Sec. School | Jodhpur</title>
+  <link rel="icon" type="image/png" href="https://lh3.googleusercontent.com/d/1YQHO1TffVCAJyJZLRP5wjxcwm5a7wNhb">
+  <meta name="description" content="Sky Way Sec. School, 80-Ft Road, Near Mata Ka Than, Jodhpur. Quality education, smart classrooms, experienced teachers, and admissions open for 2027-28.">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    :root {
+      --primary: #1e88e5;
+      --accent: #fdd835;
+      --bg: #ffffff;
+      --text: #333333;
+      --dark-bg: #121212;
+      --dark-text: #f5f5f5;
+    }
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    html {
+      scroll-behavior: smooth;
+    }
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      transition: all 0.3s ease;
+    }
+
+    /* Welcome Pre-loader */
+    #preloader {
+      position: fixed;
+      inset: 0;
+      background: linear-gradient(135deg, #0d47a1, #1e88e5);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      z-index: 9999;
+      transition: opacity 0.5s ease, visibility 0.5s ease;
+    }
+    #preloader.hide {
+      opacity: 0;
+      visibility: hidden;
+    }
+    .loader-logo {
+      width: 90px;
+      height: 90px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 4px solid #fdd835;
+      box-shadow: 0 0 25px rgba(253, 216, 53, 0.5);
+      animation: pulseLogo 1.2s infinite ease-in-out;
+    }
+    @keyframes pulseLogo {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.08); }
+    }
+    #preloader h2 {
+      color: #fff;
+      margin-top: 1rem;
+      font-size: 1.5rem;
+      letter-spacing: 0.5px;
+    }
+    .loader-spinner {
+      margin-top: 1rem;
+      width: 32px;
+      height: 32px;
+      border: 4px solid rgba(255, 255, 255, 0.3);
+      border-top: 4px solid #fdd835;
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+    }
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: rgba(30, 136, 229, 0.92);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      color: #fff;
+      padding: 0.9rem 1.8rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.12);
+      transition: transform 0.35s ease;
+    }
+    header.header-hidden {
+      transform: translateY(-100%);
+    }
+    .header-toggle-btn {
+      position: fixed;
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 1001;
+      background: #1e88e5;
+      color: #fff;
+      border: 2px solid #fff;
+      border-top: none;
+      border-radius: 0 0 14px 14px;
+      padding: 2px 18px;
+      font-size: 1.1rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.2);
+      transition: background 0.3s;
+    }
+    .header-toggle-btn:hover {
+      background: #1565c0;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .brand img {
+      width: 45px;
+      height: 45px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid #fff;
+    }
+    header h1 {
+      font-size: 1.6rem;
+    }
+    nav {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+    }
+    nav a, .toggle-theme, .signin-btn {
+      margin: 0 0.25rem;
+      color: #fff;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.95rem;
+      transition: 0.3s;
+    }
+    nav a:hover {
+      color: var(--accent);
+    }
+    .toggle-theme {
+      background: transparent;
+      border: 2px solid #fff;
+      padding: 0.3rem 0.85rem;
+      border-radius: 30px;
+      cursor: pointer;
+    }
+    .toggle-theme:hover {
+      background: #fff;
+      color: #000;
+    }
+    .signin-btn {
+      background: var(--accent);
+      color: #111;
+      border: none;
+      padding: 0.45rem 1.1rem;
+      border-radius: 30px;
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 700;
+    }
+    .signin-btn:hover {
+      background: #ffee58;
+      transform: scale(1.05);
+    }
+    .notice-bar {
+      background: #0d47a1;
+      color: #fdd835;
+      padding: 0.55rem 0;
+      font-size: 0.9rem;
+      font-weight: 600;
+      overflow: hidden;
+    }
+    .hero {
+      padding: 4.5rem 2rem;
+      background: linear-gradient(135deg, #1e88e5, #42a5f5);
+      color: white;
+      text-align: center;
+    }
+    .hero h2 {
+      font-size: 2.8rem;
+      margin-bottom: 1rem;
+    }
+    .hero p {
+      font-size: 1.15rem;
+      max-width: 600px;
+      margin: auto;
+    }
+    section {
+      padding: 3rem 2rem;
+    }
+    .about, .why-choose, .facilities, .teachers, .faq, .feedbacks-section {
+      max-width: 900px;
+      margin: auto;
+    }
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 1rem;
+      margin-top: 2rem;
+      text-align: center;
+    }
+    .stat-card {
+      background: #e3f2fd;
+      padding: 1.3rem;
+      border-radius: 12px;
+      border-bottom: 4px solid var(--primary);
+    }
+    .stat-card h3 {
+      font-size: 1.8rem;
+      color: var(--primary);
+    }
+    .stat-card p {
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+
+    /* Why Choose Us - 3D Flip Cards */
+    .flip-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+      gap: 1.3rem;
+      margin-top: 1.8rem;
+    }
+    .flip-card {
+      background: transparent;
+      height: 170px;
+      perspective: 1000px;
+      cursor: pointer;
+    }
+    .flip-card-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      text-align: center;
+      transition: transform 0.6s ease;
+      transform-style: preserve-3d;
+    }
+    .flip-card:hover .flip-card-inner,
+    .flip-card.flipped .flip-card-inner {
+      transform: rotateY(180deg);
+    }
+    .flip-front, .flip-back {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      border-radius: 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 1.2rem;
+      box-shadow: 0 6px 16px rgba(0,0,0,0.1);
+    }
+    .flip-front {
+      background: #f4f4f4;
+      color: #222;
+      border-bottom: 4px solid var(--primary);
+    }
+    .flip-front .icon {
+      font-size: 2.2rem;
+      margin-bottom: 0.5rem;
+    }
+    .flip-front h3 {
+      font-size: 1.05rem;
+      color: var(--primary);
+    }
+    .flip-front small {
+      font-size: 0.72rem;
+      opacity: 0.65;
+      margin-top: 0.35rem;
+    }
+    .flip-back {
+      background: linear-gradient(135deg, #1e88e5, #1565c0);
+      color: #fff;
+      transform: rotateY(180deg);
+      font-size: 0.85rem;
+      line-height: 1.45;
+    }
+
+    .facilities-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1.5rem;
+      margin-top: 2rem;
+    }
+    .facility {
+      background: #f4f4f4;
+      padding: 1.5rem;
+      border-radius: 10px;
+      transition: transform 0.3s, background 0.3s, color 0.3s;
+      cursor: pointer;
+    }
+    .facility:hover {
+      transform: scale(1.03);
+      box-shadow: 0 8px 16px rgba(0,0,0,0.1);
+    }
+    .facility.active-dark {
+      background: #121212;
+      color: #f5f5f5;
+    }
+    .teachers-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1.5rem;
+      margin-top: 2rem;
+      text-align: center;
+    }
+    .teacher-card {
+      background: #f4f4f4;
+      padding: 1.5rem;
+      border-radius: 12px;
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+    .teacher-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 8px 16px rgba(0,0,0,0.12);
+    }
+    .teacher-card img {
+      width: 110px;
+      height: 110px;
+      border-radius: 50%;
+      object-fit: cover;
+      object-position: top;
+      border: 3px solid var(--primary);
+      margin-bottom: 0.8rem;
+    }
+    .teacher-card h3 {
+      font-size: 1.2rem;
+      margin-bottom: 0.3rem;
+    }
+    .teacher-card .subject {
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--primary);
+      margin-bottom: 0.2rem;
+    }
+    .teacher-card .experience {
+      font-size: 0.85rem;
+      font-weight: 600;
+      opacity: 0.9;
+      margin-bottom: 0.5rem;
+    }
+    .teacher-card p {
+      font-size: 0.88rem;
+      opacity: 0.85;
+    }
+
+    /* Fixed Our Stars Section Banner */
+    .stars-banner {
+      max-width: 900px;
+      margin: 2rem auto;
+      padding: 2.5rem 2rem;
+      border-radius: 20px;
+      text-align: center;
+      background: radial-gradient(circle at top, #1d245a 0%, #0a0e27 100%);
+      border: 2px solid #ffd700;
+      box-shadow: 0 12px 30px rgba(10, 14, 39, 0.3);
+      color: #fff;
+    }
+    .stars-banner .tag {
+      display: inline-block;
+      padding: 0.3rem 0.9rem;
+      border-radius: 30px;
+      background: rgba(255, 215, 0, 0.15);
+      border: 1px solid rgba(255, 215, 0, 0.5);
+      color: #ffd700;
+      font-size: 0.8rem;
+      font-weight: 700;
+      margin-bottom: 0.8rem;
+    }
+    .stars-banner h2 {
+      font-size: 2rem;
+      color: #ffd700;
+      margin-bottom: 0.5rem;
+    }
+    .stars-banner p {
+      color: #cfd8ff;
+      font-size: 0.95rem;
+      margin-bottom: 1.4rem;
+    }
+    .stars-banner-btn {
+      display: inline-block;
+      background: linear-gradient(90deg, #ffd700, #ffa000);
+      color: #0a0e27;
+      text-decoration: none;
+      padding: 0.85rem 2rem;
+      border-radius: 30px;
+      font-weight: 800;
+      font-size: 1rem;
+      box-shadow: 0 6px 18px rgba(255, 215, 0, 0.35);
+      transition: transform 0.25s, box-shadow 0.25s;
+    }
+    .stars-banner-btn:hover {
+      transform: translateY(-3px) scale(1.04);
+      box-shadow: 0 10px 24px rgba(255, 215, 0, 0.55);
+    }
+
+    /* Vibrant Dark Violet FAQ */
+    .faq-list {
+      margin-top: 1.5rem;
+    }
+    .faq-item {
+      background: linear-gradient(135deg, #2d1457, #4a148c);
+      color: #f3e5f5;
+      border: 1.5px solid #d500f9;
+      border-radius: 12px;
+      margin-bottom: 1rem;
+      overflow: hidden;
+      box-shadow: 0 4px 12px rgba(213, 0, 249, 0.2);
+      transition: transform 0.25s, box-shadow 0.25s, background 0.3s;
+    }
+    .faq-item:hover {
+      box-shadow: 0 6px 16px rgba(224, 64, 251, 0.35);
+    }
+    .faq-item.open {
+      background: linear-gradient(135deg, #1a0b36, #311b92);
+      border-color: #e040fb;
+    }
+    .faq-question {
+      width: 100%;
+      padding: 1rem 1.2rem;
+      background: transparent;
+      border: none;
+      text-align: left;
+      font-family: inherit;
+      font-size: 1rem;
+      font-weight: 600;
+      color: #ffffff;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .faq-answer {
+      display: none;
+      padding: 0 1.2rem 1rem;
+      font-size: 0.95rem;
+      color: #ea80fc;
+      line-height: 1.6;
+    }
+    .faq-item.open .faq-answer {
+      display: block;
+    }
+    .faq-item.open .faq-icon {
+      transform: rotate(45deg);
+    }
+    .faq-icon {
+      font-size: 1.4rem;
+      font-weight: 700;
+      transition: transform 0.3s;
+      color: #e040fb;
+    }
+
+    /* Feedbacks Moving Blocks */
+    .feedback-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.8rem;
+      margin-bottom: 1.2rem;
+    }
+    .add-feedback-btn {
+      background: linear-gradient(135deg, #7b1fa2, #d500f9);
+      color: #fff;
+      border: none;
+      padding: 0.55rem 1.2rem;
+      border-radius: 30px;
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(213, 0, 249, 0.3);
+      transition: transform 0.25s;
+    }
+    .add-feedback-btn:hover {
+      transform: scale(1.05);
+    }
+    .marquee-container {
+      overflow: hidden;
+      width: 100%;
+      padding: 0.8rem 0;
+    }
+    .marquee-track {
+      display: flex;
+      gap: 1.2rem;
+      width: max-content;
+      animation: scrollLeft 22s linear infinite;
+    }
+    .marquee-container:hover .marquee-track {
+      animation-play-state: paused;
+    }
+    @keyframes scrollLeft {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+    .feedback-card {
+      background: #f4f4f4;
+      border-left: 4px solid var(--primary);
+      border-radius: 12px;
+      padding: 1.1rem 1.3rem;
+      width: 260px;
+      flex-shrink: 0;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+    }
+    .feedback-stars {
+      color: #fbc02d;
+      font-size: 1rem;
+      margin-bottom: 0.4rem;
+    }
+    .feedback-text {
+      font-size: 0.88rem;
+      line-height: 1.45;
+      margin-bottom: 0.7rem;
+      font-style: italic;
+    }
+    .feedback-author {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--primary);
+    }
+    .feedback-role {
+      font-size: 0.75rem;
+      opacity: 0.75;
+    }
+
+    .location-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      margin-top: 1.5rem;
+      padding: 1rem 2rem;
+      background: var(--primary);
+      color: #fff;
+      text-decoration: none;
+      font-size: 1.2rem;
+      font-weight: 700;
+      border-radius: 14px;
+      box-shadow: 0 6px 16px rgba(30, 136, 229, 0.35);
+      transition: transform 0.3s, background 0.3s, box-shadow 0.3s;
+    }
+    .location-btn:hover {
+      background: #1565c0;
+      transform: translateY(-3px) scale(1.03);
+      box-shadow: 0 10px 20px rgba(30, 136, 229, 0.45);
+    }
+    .location-btn .map-icon {
+      font-size: 2rem;
+    }
+    .cta {
+      text-align: center;
+      background: #e3f2fd;
+      padding: 3rem 2rem;
+    }
+    .cta h3 {
+      font-size: 2rem;
+      margin-bottom: 1rem;
+    }
+    .btn {
+      background: var(--primary);
+      color: #fff;
+      padding: 0.8rem 1.5rem;
+      border: 2px solid white;
+      border-radius: 30px;
+      font-size: 1rem;
+      cursor: pointer;
+      outline: none;
+      transition: 0.4s ease;
+      position: relative;
+      overflow: hidden;
+    }
+    .btn:hover {
+      background: #1565c0;
+      transform: scale(1.05);
+    }
+    /* Modals */
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: rgba(0, 0, 0, 0.7);
+      backdrop-filter: blur(4px);
+      justify-content: center;
+      align-items: center;
+      z-index: 2000;
+      padding: 1rem;
+    }
+    .modal-box {
+      background: #ffffff;
+      color: #222;
+      width: 100%;
+      max-width: 400px;
+      border-radius: 16px;
+      padding: 2rem 1.5rem;
+      position: relative;
+      box-shadow: 0 15px 35px rgba(0,0,0,0.3);
+      animation: popIn 0.25s ease;
+    }
+    @keyframes popIn {
+      from { transform: scale(0.9); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+    .modal-close {
+      position: absolute;
+      top: 12px;
+      right: 16px;
+      font-size: 1.5rem;
+      background: none;
+      border: none;
+      color: inherit;
+      cursor: pointer;
+    }
+    .modal-box h3 {
+      font-size: 1.4rem;
+      margin-bottom: 0.3rem;
+      color: var(--primary);
+    }
+    .modal-box .sub {
+      font-size: 0.88rem;
+      opacity: 0.8;
+      margin-bottom: 1.2rem;
+    }
+    .form-group {
+      margin-bottom: 1rem;
+    }
+    .form-group label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 0.3rem;
+    }
+    .form-group input, .form-group select, .form-group textarea {
+      width: 100%;
+      padding: 0.7rem 0.9rem;
+      border: 1.5px solid #ccc;
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 0.95rem;
+      outline: none;
+    }
+    .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+      border-color: var(--primary);
+    }
+    .submit-lead-btn {
+      width: 100%;
+      padding: 0.85rem;
+      background: #25D366;
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+    .submit-lead-btn:hover {
+      background: #1ebe57;
+    }
+
+    footer {
+      background: var(--primary);
+      color: white;
+      text-align: center;
+      padding: 1.5rem 2rem;
+    }
+    .social-icons {
+      margin-top: 1rem;
+    }
+    .social-icons a {
+      margin: 0 10px;
+      display: inline-block;
+    }
+    .social-icons img {
+      width: 30px;
+      height: 30px;
+      vertical-align: middle;
+      border-radius: 50%;
+    }
+    .dark-mode {
+      --bg: #121212;
+      --text: #f5f5f5;
+    }
+    .dark-mode .teacher-card,
+    .dark-mode .facility,
+    .dark-mode .stat-card,
+    .dark-mode .feedback-card,
+    .dark-mode .flip-front {
+      background: #1e1e1e;
+      color: #f5f5f5;
+    }
+    .dark-mode .modal-box {
+      background: #1e1e1e;
+      color: #f5f5f5;
+    }
+    .dark-mode .form-group input,
+    .dark-mode .form-group select,
+    .dark-mode .form-group textarea {
+      background: #2c2c2c;
+      color: #fff;
+      border-color: #444;
+    }
+    .dark-mode .teacher-card .subject,
+    .dark-mode .stat-card h3,
+    .dark-mode .feedback-author,
+    .dark-mode .flip-front h3 {
+      color: #64b5f6;
+    }
+    .dark-mode .cta {
+      background: #1a2332;
+    }
+    @media(max-width: 768px) {
+      .hero h2 { font-size: 2rem; }
+      .btn {
+        font-size: 0.9rem;
+        padding: 0.6rem 1.2rem;
+      }
+      .location-btn {
+        width: 100%;
+        justify-content: center;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Welcome Pre-loader -->
+  <div id="preloader">
+    <img src="https://lh3.googleusercontent.com/d/1YQHO1TffVCAJyJZLRP5wjxcwm5a7wNhb" alt="Sky Way Logo" class="loader-logo">
+    <h2>Sky Way Sec. School</h2>
+    <p style="color: #fdd835; font-size: 0.95rem; margin-top: 0.4rem; text-align: center; padding: 0 1.2rem; font-weight: 500;">
+      "Building Bright Futures with Values &amp; Care"
+    </p>
+    <div class="loader-spinner"></div>
+  </div>
+
+  <header>
+    <div class="brand">
+      <img src="https://lh3.googleusercontent.com/d/1YQHO1TffVCAJyJZLRP5wjxcwm5a7wNhb" alt="Sky Way Logo">
+      <h1>Sky Way Sec. School</h1>
+    </div>
+    <nav>
+      <a href="#about">About</a>
+      <a href="#why-choose">Why Us</a>
+      <a href="#facilities">Facilities</a>
+      <a href="#teachers">Teachers</a>
+      <a href="stars.html">Our Stars</a>
+      <a href="#faq">FAQ</a>
+      <a href="#feedbacks">Feedbacks</a>
+      <a href="#contact">Contact</a>
+      <button class="signin-btn" onclick="openModal()">Sign In</button>
+      <button class="toggle-theme" onclick="toggleTheme()">🌙</button>
+    </nav>
+  </header>
+  <button id="headerToggle" class="header-toggle-btn" onclick="toggleHeader()" title="Hide/Show Header">^</button>
+
+  <div class="notice-bar">
+    <marquee behavior="scroll" direction="left">
+      📢 Admissions Open for 2027-28 • 📞 Call / WhatsApp: 9461272135 • 📍 80-Ft Road, Near Mata Ka Than, Jodhpur
+    </marquee>
+  </div>
+
+  <section class="hero" data-aos="fade-down">
+    <h2>Welcome to Sky Way Sec. School</h2>
+    <p>Shaping bright futures with quality education, modern facilities, and dedicated teachers.</p>
+    <br>
+    <button class="signin-btn" style="padding: 0.75rem 1.7rem; font-size: 1rem;" onclick="openModal()">📞 Get a Call Back</button>
+  </section>
+
+  <section id="about" class="about" data-aos="fade-up">
+    <h2>About Us</h2>
+    <p>Sky Way Sec. School is a leading institution committed to academic excellence and holistic development. With a vision to empower students with knowledge and values, we provide a nurturing environment where students grow, learn, and lead.</p>
+    <div class="stats-grid" id="statsSection">
+      <div class="stat-card">
+        <h3><span class="counter" data-target="15">0</span>+</h3>
+        <p>Years Excellence</p>
+      </div>
+      <div class="stat-card">
+        <h3><span class="counter" data-target="500">0</span>+</h3>
+        <p>Happy Students</p>
+      </div>
+      <div class="stat-card">
+        <h3><span class="counter" data-target="15">0</span>+</h3>
+        <p>Expert Teachers</p>
+      </div>
+      <div class="stat-card">
+        <h3><span class="counter" data-target="100">0</span>%</h3>
+        <p>Safe Campus</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Why Choose Us - 3D Flip Cards -->
+  <section id="why-choose" class="why-choose" data-aos="fade-up">
+    <h2>Why Choose Us?</h2>
+    <div class="flip-grid">
+      <div class="flip-card">
+        <div class="flip-card-inner">
+          <div class="flip-front">
+            <div class="icon">💡</div>
+            <h3>Smart Learning</h3>
+            <small>Tap to flip</small>
+          </div>
+          <div class="flip-back">
+            Modern smart classrooms aur practical examples se har topic aasaani se samjhaya jata hai.
+          </div>
+        </div>
+      </div>
+
+      <div class="flip-card">
+        <div class="flip-card-inner">
+          <div class="flip-front">
+            <div class="icon">🛡️</div>
+            <h3>Safe Campus</h3>
+            <small>Tap to flip</small>
+          </div>
+          <div class="flip-back">
+            Full CCTV monitoring, disciplined environment aur students ke liye safe transport facility.
+          </div>
+        </div>
+      </div>
+
+      <div class="flip-card">
+        <div class="flip-card-inner">
+          <div class="flip-front">
+            <div class="icon">👨‍🏫</div>
+            <h3>Expert Teachers</h3>
+            <small>Tap to flip</small>
+          </div>
+          <div class="flip-back">
+            Experienced faculty jo har bache ke strong concepts aur board exam preparation par focus karti hai.
+          </div>
+        </div>
+      </div>
+
+      <div class="flip-card">
+        <div class="flip-card-inner">
+          <div class="flip-front">
+            <div class="icon">🎯</div>
+            <h3>Personal Attention</h3>
+            <small>Tap to flip</small>
+          </div>
+          <div class="flip-back">
+            Har student ki progress par dhyaan aur regular doubt-solving taaki confidence aur marks dono badhein.
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="facilities" class="facilities" data-aos="zoom-in-up">
+    <h2>Our Facilities</h2>
+    <div class="facilities-list">
+      <div class="facility">Smart Classrooms</div>
+      <div class="facility">Science & Computer Labs</div>
+      <div class="facility">Sports Ground</div>
+      <div class="facility">Library & Reading Room</div>
+      <div class="facility">CCTV & Transport</div>
+      <div class="facility">Experienced Faculty</div>
+    </div>
+  </section>
+
+  <!-- Teachers Section -->
+  <section id="teachers" class="teachers" data-aos="fade-up">
+    <h2>Our Teachers</h2>
+    <div class="teachers-list">
+      <div class="teacher-card">
+        <img src="https://lh3.googleusercontent.com/d/1vPjTyievBECBHxc5rjidA4NtNXv5O0cY" alt="Mr. Sachin Sankhala">
+        <h3>Mr. Sachin Sankhala</h3>
+        <div class="subject">Mathematics Teacher</div>
+        <div class="experience">10+ Years Experience</div>
+        <p>Making Maths easy, logical, and interesting for every student with clear concepts and practical examples.</p>
+      </div>
+      <div class="teacher-card">
+        <img src="https://lh3.googleusercontent.com/d/1Kz3IG-ckO-Tl_Hzxcy2bDmjOEezf9lny" alt="Sachin Sir">
+        <h3>Sachin Sir</h3>
+        <div class="subject">Science Teacher</div>
+        <p>Dedicated to student growth and academic excellence.</p>
+      </div>
+      <div class="teacher-card">
+        <img src="https://lh3.googleusercontent.com/d/1aql--LMu4zqEJADyunZB9r1UBhsgBe3p" alt="Naresh Sir">
+        <h3>Naresh Sir</h3>
+        <div class="subject">Sanskrit Teacher</div>
+        <p>Dedicated to student growth and academic excellence.</p>
+      </div>
+      <div class="teacher-card">
+        <img src="https://placehold.co/150x150/1e88e5/ffffff?text=AS" alt="Ajay Sharma">
+        <h3>Ajay Sharma</h3>
+        <div class="subject">Faculty Member</div>
+        <p>Dedicated to student growth and academic excellence.</p>
+      </div>
+      <div class="teacher-card">
+        <img src="https://placehold.co/150x150/1e88e5/ffffff?text=AP" alt="Akansha Panwar">
+        <h3>Akansha Panwar</h3>
+        <div class="subject">Faculty Member</div>
+        <p>Dedicated to student growth and academic excellence.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Fixed Our Stars Section -->
+  <section id="our-stars" data-aos="zoom-in">
+    <div class="stars-banner">
+      <div class="tag">🏆 Board Results 2026</div>
+      <h2>Meet Our Shining Stars</h2>
+      <p>Hamare school ke toppers ki mehnat aur shandar result dekhne ke liye neeche click karein.</p>
+      <a href="stars.html" class="stars-banner-btn">⭐ View Our Stars →</a>
+    </div>
+  </section>
+
+  <!-- FAQ Section -->
+  <section id="faq" class="faq" data-aos="fade-up">
+    <h2>Frequently Asked Questions</h2>
+    <div class="faq-list">
+      <div class="faq-item">
+        <button class="faq-question">
+          <span>Admission ke liye kaise apply karein?</span>
+          <span class="faq-icon">+</span>
+        </button>
+        <div class="faq-answer">
+          Aap seedha school office (80-Ft Road, Near Mata Ka Than, Jodhpur) visit kar sakte hain ya upar <strong>Sign In</strong> button par apna number daal sakte hain—seedha Principal Sir ko WhatsApp message chala jayega.
+        </div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-question">
+          <span>Kya school mein transport (bus/van) facility available hai?</span>
+          <span class="faq-icon">+</span>
+        </button>
+        <div class="faq-answer">
+          Haan, students ke liye safe aur reliable transport facility available hai. Apne route ke liye school office se contact karein.
+        </div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-question">
+          <span>School mein kaunsi facilities milti hain?</span>
+          <span class="faq-icon">+</span>
+        </button>
+        <div class="faq-answer">
+          School mein smart classrooms, science & computer labs, sports ground, library, CCTV monitoring aur experienced teachers available hain.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="admission" class="cta" data-aos="flip-left">
+    <h3>Admissions Open for 2027-28</h3>
+    <p>Give your child the best start to a successful future.</p>
+    <br>
+    <button class="btn" onclick="openModal()">Apply Now</button>
+  </section>
+
+  <!-- Contact Section with Direct Map Button -->
+  <section id="contact" class="about" data-aos="fade-up">
+    <h2>Contact Us</h2>
+    <p><strong>Address:</strong> 80-Ft Road, Near Mata Ka Than, Jodhpur</p>
+    <p><strong>Phone:</strong> +91 9461272135</p>
+    <a href="https://www.google.com/maps/search/?api=1&query=Sky+Way+School+80+Feet+Road+Near+Mata+Ka+Than+Jodhpur" target="_blank" class="location-btn">
+      <span class="map-icon">📍</span>
+      <span>Location</span>
+    </a>
+  </section>
+
+  <!-- Director Section -->
+  <section id="director" class="about" data-aos="fade-up" style="text-align: center;">
+    <h2>Message from Our Director</h2>
+    <img src="https://lh3.googleusercontent.com/d/1pOWBWE2bwordOHSMAaJ5W9wiGa1YdCr0" alt="Director Sir" style="width: 150px; height: 150px; border-radius: 50%; object-fit: cover; border: 4px solid #1e88e5; margin: 1.5rem 0;">
+    <h3>Our Director</h3>
+    <p style="font-style: italic; margin-top: 0.5rem;">
+      "Our goal is to provide quality education and build a bright future for every student."
+    </p>
+  </section>
+
+  <!-- Feedbacks Section (Moving Blocks + Add Feedback) -->
+  <section id="feedbacks" class="feedbacks-section" data-aos="fade-up">
+    <div class="feedback-header">
+      <h2>Feedbacks</h2>
+      <button class="add-feedback-btn" onclick="openFeedbackModal()">+ Add Feedback</button>
+    </div>
+    <div class="marquee-container">
+      <div class="marquee-track" id="feedbackTrack">
+        <!-- JS se automatically load hoga -->
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    &copy; 2026 Sky Way Sec. School. All rights reserved.
+    <br><b>🎊{Created by Upkrix}🎓</b>
+    <div class="social-icons">
+      <a href="https://www.instagram.com/sky_way_secondary_school2015?igsh=bWxiODBhZGM3MnFv" target="_blank"><img src="https://upload.wikimedia.org/wikipedia/commons/a/a5/Instagram_icon.png" alt="Instagram"></a>
+      <a href="https://m.facebook.com/p/Sky-Way-School80-Ftroad-Near-Mata-Ka-Than-jodhpur-100071339507029/" target="_blank"><img src="https://upload.wikimedia.org/wikipedia/commons/5/51/Facebook_f_logo_%282019%29.svg" alt="Facebook"></a>
+      <a href="https://youtube.com/@skyway5941?si=DBnhqCo6HHwp6w5X" target="_blank"><img src="https://upload.wikimedia.org/wikipedia/commons/b/b8/YouTube_Logo_2017.svg" alt="YouTube"></a>
+      <a href="https://wa.me/919461272135" target="_blank"><img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg" alt="WhatsApp"></a>
+    </div>
+  </footer>
+
+  <!-- Sticky Call Button (Moved slightly up so icons stay clear) -->
+  <a href="tel:9461272135" style="position:fixed;bottom:85px;right:20px;z-index:1000;background:#1e88e5;color:white;padding:12px 20px;border-radius:50px;text-decoration:none;font-weight:bold;box-shadow:0 5px 15px rgba(0,0,0,0.3);">📞 Call Now</a>
+
+  <!-- Sign In / Direct WhatsApp Modal -->
+  <div id="signinModal" class="modal-overlay">
+    <div class="modal-box">
+      <button class="modal-close" onclick="closeModal()">&times;</button>
+      <h3>Request a Call Back</h3>
+      <p class="sub">Details bharein aur seedha Principal Sir ko WhatsApp message bhejein.</p>
+      <form id="leadForm">
+        <div class="form-group">
+          <label for="leadName">Student / Parent Name</label>
+          <input type="text" id="leadName" placeholder="e.g. Rahul Sharma" required />
+        </div>
+        <div class="form-group">
+          <label for="leadPhone">Mobile Number</label>
+          <input type="tel" id="leadPhone" placeholder="10-digit mobile number" pattern="[0-9]{10}" maxlength="10" required />
+        </div>
+        <div class="form-group">
+          <label for="leadClass">Class for Admission</label>
+          <input type="text" id="leadClass" placeholder="Please enter your class" required />
+        </div>
+        <button type="submit" class="submit-lead-btn">Send on WhatsApp</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Add Feedback Modal -->
+  <div id="feedbackModal" class="modal-overlay">
+    <div class="modal-box">
+      <button class="modal-close" onclick="closeFeedbackModal()">&times;</button>
+      <h3>Add Your Feedback</h3>
+      <p class="sub">School ke baare mein apna experience share karein.</p>
+      <form id="feedbackForm">
+        <div class="form-group">
+          <label for="fbName">Your Name</label>
+          <input type="text" id="fbName" placeholder="e.g. Ramesh Verma" required />
+        </div>
+        <div class="form-group">
+          <label for="fbRole">You are a</label>
+          <select id="fbRole" required>
+            <option value="Parent">Parent</option>
+            <option value="Student">Student</option>
+            <option value="Alumni">Alumni</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="fbRating">Rating</label>
+          <select id="fbRating" required>
+            <option value="5">⭐⭐⭐⭐⭐ (5 Stars)</option>
+            <option value="4">⭐⭐⭐⭐ (4 Stars)</option>
+            <option value="3">⭐⭐⭐ (3 Stars)</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="fbMessage">Your Feedback</label>
+          <textarea id="fbMessage" rows="3" placeholder="Apna feedback yahan likhein..." required></textarea>
+        </div>
+        <button type="submit" class="add-feedback-btn" style="width:100%; border-radius:10px; padding:0.85rem;">Submit Feedback</button>
+      </form>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
+  <script>
+    AOS.init();
+
+    // Hide Pre-loader after page loads
+    window.addEventListener('load', () => {
+      setTimeout(() => {
+        document.getElementById('preloader').classList.add('hide');
+      }, 1800);
+    });
+
+    // Mobile tap support for 3D Flip Cards
+    document.querySelectorAll('.flip-card').forEach(card => {
+      card.addEventListener('click', () => {
+        card.classList.toggle('flipped');
+      });
+    });
+
+    function toggleTheme() {
+      document.body.classList.toggle("dark-mode");
+    }
+
+    function toggleHeader() {
+      const header = document.querySelector('header');
+      const btn = document.getElementById('headerToggle');
+      header.classList.toggle('header-hidden');
+      if (header.classList.contains('header-hidden')) {
+        btn.innerText = '⌄';
+      } else {
+        btn.innerText = '^';
+      }
+    }
+
+    // Auto dark mode at night
+    const hour = new Date().getHours();
+    if (hour >= 18 || hour <= 6) {
+      document.body.classList.add("dark-mode");
+    }
+
+    // Click par facility card ko dark karne ke liye
+    document.querySelectorAll('.facility').forEach(el => {
+      el.addEventListener('click', () => {
+        el.classList.toggle('active-dark');
+      });
+    });
+
+    // Click par FAQ open/close karne ke liye
+    document.querySelectorAll('.faq-question').forEach(btn => {
+      btn.addEventListener('click', () => {
+        btn.parentElement.classList.toggle('open');
+      });
+    });
+
+    // Animated Number Counter (scroll karne par chalega)
+    let counted = false;
+    const statsSection = document.getElementById('statsSection');
+    const counters = document.querySelectorAll('.counter');
+
+    function runCounters() {
+      counters.forEach(counter => {
+        const target = +counter.getAttribute('data-target');
+        const duration = 1500;
+        const step = target / (duration / 20);
+        let current = 0;
+
+        const update = () => {
+          current += step;
+          if (current < target) {
+            counter.innerText = Math.ceil(current);
+            setTimeout(update, 20);
+          } else {
+            counter.innerText = target;
+          }
+        };
+        update();
+      });
+    }
+
+    const observer = new IntersectionObserver((entries) => {
+      if (entries[0].isIntersecting && !counted) {
+        counted = true;
+        runCounters();
+      }
+    }, { threshold: 0.4 });
+    observer.observe(statsSection);
+
+    // Feedbacks Moving Blocks + LocalStorage
+    const defaultFeedbacks = [
+      {
+        name: "Rajesh Sharma",
+        role: "Parent",
+        rating: 5,
+        text: "Teachers bahut supportive hain aur mere bete ka confidence kaafi badha hai."
+      },
+      {
+        name: "Pooja Gehlot",
+        role: "Parent",
+        rating: 5,
+        text: "Discipline aur padhai dono ekdum top quality hain. Safe campus aur accha environment."
+      },
+      {
+        name: "Rohit Choudhary",
+        role: "Student",
+        rating: 5,
+        text: "Sachin Sir Maths bahut easy aur interesting tarike se samjhate hain!"
+      }
+    ];
+
+    function getFeedbacks() {
+      const saved = localStorage.getItem('skyway_feedbacks');
+      return saved ? JSON.parse(saved) : defaultFeedbacks;
+    }
+
+    function renderFeedbacks() {
+      const track = document.getElementById('feedbackTrack');
+      const list = getFeedbacks();
+      const combined = [...list, ...list];
+      track.innerHTML = combined.map(fb => `
+        <div class="feedback-card">
+          <div class="feedback-stars">${'⭐'.repeat(fb.rating)}</div>
+          <p class="feedback-text">"${fb.text}"</p>
+          <div class="feedback-author">${fb.name}</div>
+          <div class="feedback-role">${fb.role}</div>
+        </div>
+      `).join('');
+    }
+    renderFeedbacks();
+
+    // Sign In Modal Open / Close
+    const modal = document.getElementById('signinModal');
+    function openModal() { modal.style.display = 'flex'; }
+    function closeModal() { modal.style.display = 'none'; }
+
+    // Feedback Modal Open / Close
+    const fbModal = document.getElementById('feedbackModal');
+    function openFeedbackModal() { fbModal.style.display = 'flex'; }
+    function closeFeedbackModal() { fbModal.style.display = 'none'; }
+
+    window.addEventListener('click', (e) => {
+      if (e.target === modal) closeModal();
+      if (e.target === fbModal) closeFeedbackModal();
+    });
+
+    // Add Feedback Submit
+    document.getElementById('feedbackForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const newFb = {
+        name: document.getElementById('fbName').value.trim(),
+        role: document.getElementById('fbRole').value,
+        rating: +document.getElementById('fbRating').value,
+        text: document.getElementById('fbMessage').value.trim()
+      };
+      const list = getFeedbacks();
+      list.unshift(newFb);
+      localStorage.setItem('skyway_feedbacks', JSON.stringify(list));
+      renderFeedbacks();
+      document.getElementById('feedbackForm').reset();
+      closeFeedbackModal();
+    });
+
+    // Direct WhatsApp Submit
+    document.getElementById('leadForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const name = document.getElementById('leadName').value.trim();
+      const phone = document.getElementById('leadPhone').value.trim();
+      const studentClass = document.getElementById('leadClass').value.trim();
+
+      const message =
+        `*New Admission Inquiry - Sky Way Sec. School* 🏫\n\n` +
+        `Namaste Sir,\n` +
+        `Mujhe admission ke baare mein jaankari chahiye.\n\n` +
+        `👤 *Student/Parent Name:* ${name}\n` +
+        `📱 *Mobile Number:* ${phone}\n` +
+        `📚 *Class:* ${studentClass}\n\n` +
+        `Kripya mujhe call back karein. Thank you!`;
+
+      const whatsappUrl = `https://wa.me/919461272135?text=${encodeURIComponent(message)}`;
+
+      window.open(whatsappUrl, '_blank');
+      document.getElementById('leadForm').reset();
+      closeModal();
+    });
+  </script>
+  <script src="script.js"></script>
+</body>
+</html>
